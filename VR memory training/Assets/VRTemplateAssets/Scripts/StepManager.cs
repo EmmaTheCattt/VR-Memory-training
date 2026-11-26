@@ -14,6 +14,7 @@ namespace Unity.VRTemplate
         public bool Timer_started = false;
         public int minuts;
         public float seconds;
+        public GameObject[] objects;
 
         [Serializable]
         class Step
@@ -27,7 +28,7 @@ namespace Unity.VRTemplate
 
         [SerializeField]
         public TextMeshProUGUI m_StepButtonTextField;
-        public TextMeshProUGUI m_TextFieldTimer;
+        public TextMeshProUGUI m_TextField;
 
         [SerializeField]
         List<Step> m_StepList = new List<Step>();
@@ -48,11 +49,11 @@ namespace Unity.VRTemplate
 
                 if (Mathf.Round(seconds) >= 10)
                 {
-                    m_TextFieldTimer.text = minuts.ToString() + ":" + Mathf.Round(seconds).ToString();
+                    m_TextField.text = minuts.ToString() + ":" + Mathf.Round(seconds).ToString();
                 }
                 else
                 {
-                    m_TextFieldTimer.text = minuts.ToString() + ":0" + Mathf.Round(seconds).ToString();
+                    m_TextField.text = minuts.ToString() + ":0" + Mathf.Round(seconds).ToString();
                 }
                     
             }
@@ -74,6 +75,24 @@ namespace Unity.VRTemplate
             //Goes to next step
             m_CurrentStepIndex = (m_CurrentStepIndex + 1) % m_StepList.Count;
             m_StepButtonTextField.text = m_StepList[m_CurrentStepIndex].buttonText;
+        }
+
+        public void Difficulty_select(int num)
+        {
+            if (num == 1)
+            {
+                m_TextField.text = "Select Difficulty: Easy";
+            }
+
+            if (num == 2)
+            {
+                m_TextField.text = "Select Difficulty: Medium";
+            }
+
+            if (num == 3)
+            {
+                m_TextField.text = "Select Difficulty: Hard";
+            }
         }
     }
 }
