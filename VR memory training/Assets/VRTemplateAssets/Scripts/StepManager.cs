@@ -79,19 +79,41 @@ namespace Unity.VRTemplate
 
         public void Difficulty_select(int num)
         {
+            if (num == 0)
+            {
+                m_TextField.text = "Select Difficulty: None";
+                SelectedObject(0);
+            }
+
             if (num == 1)
             {
                 m_TextField.text = "Select Difficulty: Easy";
+                SelectedObject(1);
             }
 
             if (num == 2)
             {
                 m_TextField.text = "Select Difficulty: Medium";
+                SelectedObject(2);
             }
 
             if (num == 3)
             {
                 m_TextField.text = "Select Difficulty: Hard";
+                SelectedObject(3);
+            }
+        }
+
+        public void SelectedObject(int selected)
+        {
+            for (int i = 0; i < objects.Length; i++)
+            {
+                objects[i].SetActive(false);
+            }
+
+            if (selected != 0)
+            {
+                objects[selected - 1].SetActive(true);
             }
         }
     }

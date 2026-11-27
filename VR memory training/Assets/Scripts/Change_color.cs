@@ -22,8 +22,11 @@ public class Change_color : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<MeshRenderer>(out MeshRenderer Render))
         {
-            other.gameObject.GetComponent<MeshRenderer>().material = PaintColor;
-            Debug.Log("FOUND!!");
+            if (other.gameObject.CompareTag("Paintable"))
+            {
+                other.gameObject.GetComponent<MeshRenderer>().material = PaintColor;
+                Debug.Log("FOUND!!");
+            }
         }
         else
         {
