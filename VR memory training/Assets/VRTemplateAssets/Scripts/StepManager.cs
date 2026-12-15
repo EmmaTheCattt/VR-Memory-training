@@ -16,6 +16,13 @@ namespace Unity.VRTemplate
         public float seconds;
         public GameObject[] objects;
 
+        public GameObject buckets;
+
+        public GameObject Prefab_BUCKETS;
+        public GameObject Prefab_EASY;
+        public GameObject Prefab_Medium;
+        public GameObject Prefab_Hard;
+
         [Serializable]
         class Step
         {
@@ -92,6 +99,13 @@ namespace Unity.VRTemplate
             //Resets start/stop button to start
             m_CurrentStepIndex = 0;
             m_StepButtonTextField.text = m_StepList[m_CurrentStepIndex].buttonText;
+        }
+
+        public void Reset_buckets()
+        {
+            Destroy(buckets.gameObject);
+
+            GameObject bucket = Instantiate(Prefab_BUCKETS, transform.up, transform.rotation);
         }
 
         public void Difficulty_select(int num)
