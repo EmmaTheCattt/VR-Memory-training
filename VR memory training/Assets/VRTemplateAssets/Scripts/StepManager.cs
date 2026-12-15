@@ -84,8 +84,14 @@ namespace Unity.VRTemplate
             seconds = 0;
             minuts = 0;
 
+            //resets timer
             m_TextField.text = string.Empty;
             m_TextField.text = "0:00";
+
+
+            //Resets start/stop button to start
+            m_CurrentStepIndex = 0;
+            m_StepButtonTextField.text = m_StepList[m_CurrentStepIndex].buttonText;
         }
 
         public void Difficulty_select(int num)
@@ -126,6 +132,8 @@ namespace Unity.VRTemplate
             {
                 objects[selected - 1].SetActive(true);
             }
+
+
         }
     }
 }
