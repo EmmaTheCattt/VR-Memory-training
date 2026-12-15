@@ -77,6 +77,17 @@ namespace Unity.VRTemplate
             m_StepButtonTextField.text = m_StepList[m_CurrentStepIndex].buttonText;
         }
 
+        public void Reset_timer()
+        {
+            Timer_started = false;
+
+            seconds = 0;
+            minuts = 0;
+
+            m_TextField.text = string.Empty;
+            m_TextField.text = "0:00";
+        }
+
         public void Difficulty_select(int num)
         {
             if (num == 0)
