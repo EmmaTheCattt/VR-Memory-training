@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using System.Collections;
+using UnityEditor.Animations;
+using Unity.XR.CoreUtils;
+using Unity.Mathematics;
 
 namespace Unity.VRTemplate
 {
@@ -17,11 +20,21 @@ namespace Unity.VRTemplate
         public GameObject[] objects;
 
         public GameObject buckets;
+        public GameObject Difficulties;
+
+
+        //BUCKETS
+        public GameObject SpawnPoint;
+
+        //SHAPES
+        public GameObject SpawnPoint2;
 
         public GameObject Prefab_BUCKETS;
         public GameObject Prefab_EASY;
         public GameObject Prefab_Medium;
         public GameObject Prefab_Hard;
+
+        public GameObject Prefab_difficulties;
 
         [Serializable]
         class Step
@@ -105,7 +118,30 @@ namespace Unity.VRTemplate
         {
             Destroy(buckets.gameObject);
 
-            GameObject bucket = Instantiate(Prefab_BUCKETS, transform.up, transform.rotation);
+            GameObject bucket = Instantiate(Prefab_BUCKETS, SpawnPoint.transform.position, Quaternion.identity);
+
+            buckets = bucket;
+        }
+
+        public void Reset_SHAPES()
+        {
+            List<GameObject> objects = new List<GameObject>();
+
+            foreach (Transform g in Difficulties.transform)
+            {
+                foreach (Transform b in g.transform)
+                {
+                    b.transform.localPosition = new Vector3(UnityEngine.Random.Range(-5.0f, 2), 2, UnityEngine.Random.Range(3, 4));
+                }
+            }
+
+            
+        }
+
+        public void reset_all()
+        {
+            Reset_buckets();
+            Reset_SHAPES();
         }
 
         public void Difficulty_select(int num)
